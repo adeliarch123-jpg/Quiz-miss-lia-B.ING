@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz SAS Bahasa Inggris Kelas IX</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5fa;--card:#fff;--ink:#14213d;--mu:#5b6b85;--ac:#1f56c4;--acs:#dfe9fb;--ok:#1b7f4a;--oks:#dff3e7;--no:#b3261e;--nos:#fbe4e2;--ln:#cfd8e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--card:#18233a;--ink:#e8edf7;--mu:#9aa9c4;--ac:#7fa6f2;--acs:#243a66;--ok:#6fd49b;--oks:#173a2a;--no:#ff9a92;--nos:#4a2220;--ln:#33425f}}
+:root[data-theme="dark"]{--bg:#0f1626;--card:#18233a;--ink:#e8edf7;--mu:#9aa9c4;--ac:#7fa6f2;--acs:#243a66;--ok:#6fd49b;--oks:#173a2a;--no:#ff9a92;--nos:#4a2220;--ln:#33425f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{line-height:1.2;margin:.4em 0 .2em}h1{font-size:2rem}h2{font-size:1.4rem}
+.mu{color:var(--mu);margin:0 0 14px}
+.bar{height:6px;background:var(--ln);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.pas{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px 16px;margin:0 0 16px;white-space:pre-line;overflow-wrap:anywhere}
+.pas b{display:block;margin-bottom:4px}
+.q{font-weight:700;margin:12px 0 8px}
+.op,.nav button,.cell,select,textarea{font:inherit;color:inherit}
+.op{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--ln);border-radius:10px;padding:10px 12px;margin:0 0 8px;cursor:pointer}
+.op span{font-weight:700;min-width:1.2em}
+.op.on{border-color:var(--ac);background:var(--acs)}
+.op.ok{border-color:var(--ok);background:var(--oks)}.op.no{border-color:var(--no);background:var(--nos)}
+.tf{display:flex;gap:8px}.tf .op{justify-content:center;margin:0}
+.opl{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:8px 14px;margin-bottom:8px}.opl p{margin:4px 0}
+.row{margin-bottom:14px}.row .q{margin-top:4px}
+select,textarea{width:100%;background:var(--card);border:2px solid var(--ln);border-radius:10px;padding:10px}
+select.ok{border-color:var(--ok)}select.no{border-color:var(--no)}
+small,.key{display:block;color:var(--mu);margin-top:4px}.key{background:var(--oks);color:var(--ink);padding:8px 12px;border-radius:10px}
+.nav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.nav button{background:var(--ac);color:var(--bg);border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer}
+.nav button.sec{background:var(--card);color:var(--ink);border:2px solid var(--ln)}
+.nav button:disabled{opacity:.4;cursor:default}
+.nav button:last-child{margin-left:auto}
+.big{font-size:2.6rem;font-weight:700;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:12px}
+.cell{border:2px solid var(--ln);background:var(--card);border-radius:10px;padding:8px 0;cursor:pointer}
+.cell.ok{border-color:var(--ok);background:var(--oks)}.cell.no{border-color:var(--no);background:var(--nos)}.cell.mid{border-color:#c98a00;background:rgba(201,138,0,.18)}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style></head><body><main id="app"></main>
+<script>
+const P={
+a:"Dialog: the new canteen menu\nRina: Dimas, what do you think about the new school canteen menu?\nDimas: In my opinion, it is much better than before. There are more healthy snacks, such as fruit salad and boiled corn.\nRina: I agree, but I think the prices are a bit expensive.\nDimas: I don’t think so. The portions are big, so the price is reasonable.",
+b:"FreshMart: Green Bag Challenge!\nBring your own shopping bag every Saturday and get 10% off your groceries.\nSay no to plastic. Save money. Save the Earth!\nValid until December 31.",
+c:"How to Plant a Seed in a Pot\n1. Fill a pot with soil. Leave 2 cm from the top.\n2. Make a small hole in the soil with your finger.\n3. Put two seeds in the hole and cover them with soil.\n4. Water the soil gently.\n5. Place the pot where it gets enough sunlight.\n6. Water the plant every morning.",
+d:"Dialog: feeling tired\nMaya: I feel tired every day. I often sleep after midnight.\nBen: Why don’t you go to bed earlier? I think you should stop playing games at night.\nMaya: But games help me relax.\nBen: I understand, but you’d better play for only thirty minutes. Also, you should put your phone away before sleeping.",
+e:"Smart English Course: Learn English the fun way!\nSmall classes (maximum 8 students). Native-speaker teachers.\nFree trial class on the first Saturday of every month.\nClass time: Monday, Wednesday, Friday, 3.30–5.00 p.m.\nRegister now and get a free dictionary!",
+f:"City Bike Rental: Explore the city by bike!\nRp25.000 per hour. Rp100.000 per day.\nHelmet and city map are included.\nOpen daily, 7 a.m.–6 p.m.\nChildren under 12 must be accompanied by an adult.",
+g:"How to Make Iced Lemon Tea\nIngredients: 2 tea bags, 2 cups of hot water, 3 tablespoons of sugar, 1 lemon, ice cubes.\n1. Put the tea bags in the hot water and wait for five minutes.\n2. Remove the tea bags.\n3. Add the sugar and stir until it dissolves.\n4. Let the tea cool down.\n5. Squeeze the lemon juice into the tea.\n6. Pour the tea into glasses filled with ice cubes. Serve.",
+h:"Mama Ani’s Fried Chicken\nCrispy outside, juicy inside!\nSpecial Family Pack: 8 pieces of chicken + 4 portions of rice + 1 large iced tea, only Rp99.000.\nBuy 1 Family Pack, get a free fruit pudding!\nOpen every day, 10 a.m.–9 p.m. Free delivery within 3 km.\nOrder via WhatsApp: 0813-555-0147.",
+i:"How to Use a Rice Cooker\n1. Make sure the rice cooker is unplugged.\n2. Measure the rice with the cup provided and wash it.\n3. Put the rice in the inner pot and add water up to the matching mark.\n4. Wipe the outside of the inner pot dry, then put it into the cooker.\n5. Close the lid, plug in the cable, and press COOK.\n6. When the light changes to WARM, wait for ten minutes before opening the lid.\n7. Use a cloth to take out the inner pot.\nWarning: Never pour water into the cooker body. Do not touch the plug with wet hands.",
+j:"Dialog: phones at school\nTeacher: Class, do you think students should bring mobile phones to school?\nLina: In my opinion, they shouldn’t. Students may get distracted during lessons.\nArif: I disagree. I think phones are useful for looking up information, as long as we use them wisely.\nTeacher: Good point. Lina, what would you suggest?\nLina: I suggest that students keep their phones in a box during lessons and use them only when the teacher allows it.\nArif: That’s a great idea, Lina! I would support it.",
+k:"Clean &amp; Shine Laundry\nToo busy to wash your clothes? Let us do it for you!\nFree pick-up and delivery. Ready in 24 hours.\nExpress service (ready in 6 hours): extra Rp5.000 per kg.\nRegular price: Rp7.000 per kg.\nCall 0821-555-0112.",
+l:"Online Math Tutor: Struggling with math?\nLearn with certified tutors from home!\nFlexible schedule: you choose the time. 45-minute sessions.\nFirst session FREE. Practice questions are sent after each session.\nDownload our app: MathMate.",
+m:"How to Use a Fire Extinguisher\n1. Pull the safety pin.\n2. Aim the nozzle at the base of the fire.\n3. Squeeze the handle.\n4. Sweep the nozzle from side to side.\nNote: Stand about two meters away from the fire. Leave the area immediately if the fire becomes bigger.",
+n:"How to Use a Microwave Oven Safely\n1. Put the food in a microwave-safe bowl.\n2. Cover the bowl loosely with a microwave-safe lid.\n3. Never use metal containers or aluminum foil.\n4. Set the timer according to the type of food.\n5. After the oven stops, wait for one minute. Then take out the bowl with oven gloves.",
+o:"How to Wash Your Hands Properly\n1. Wet your hands with clean running water.\n2. Apply soap and rub your palms together.\n3. Rub the back of your hands and between your fingers. Do this for at least 20 seconds.\n4. Rinse your hands under running water.\n5. Dry your hands with a clean towel or tissue.\n6. Use the tissue to turn off the tap.",
+p:"Sparkle Toothpaste\n“Smile brighter in 7 days!”\nRecommended by dentists. Strawberry flavor for kids.\nBuy 2, get 1 free!\nAvailable at all supermarkets.",
+q:"Quick Fix Phone Repair\nCracked screen? Dead battery? Fixed in 30 minutes!\nFree checking. 3-month warranty.\nVisit us at Jl. Merdeka No. 25, open daily 9 a.m.–8 p.m."};
+const S=[
+{n:"1",t:"pg",p:"a",q:"What does Dimas think about the new canteen menu?",o:["It is cheaper than before.","It has more healthy snacks.","It offers fewer choices.","It is too expensive for students."],a:1},
+{n:"2",t:"pg",p:"b",q:"Why does FreshMart give a discount to customers who bring their own bag?",o:["To sell more plastic bags.","To encourage customers to reduce plastic waste.","To make all groceries cheaper every day.","To attract customers who shop on Sundays."],a:1},
+{n:"3",t:"pg",p:"b",q:"Dina buys groceries at FreshMart on Monday and brings her own bag. What can we conclude about her?",o:["She gets the discount because she brings her own bag.","She gets the discount because the offer is valid all week.","She does not get the discount because it is only given on Saturdays.","She does not get the discount because it is only for plastic bags."],a:2},
+{n:"4",t:"pg",p:"c",q:"What should you do right after making a small hole in the soil?",o:["Water the soil.","Put the seeds in the hole.","Place the pot in the sun.","Fill the pot with soil."],a:1},
+{n:"5",t:"pg",p:"c",q:"What will probably happen if you skip step 5?",o:["The pot will become too heavy.","The soil will not need any water.","The seeds may not grow well.","The hole will become too small."],a:2},
+{n:"6",t:"pgk",p:"d",q:"Which statements are correct based on the dialog? (Choose two.)",o:["Maya feels tired because she goes to bed very late.","Ben thinks Maya should play games all night.","Ben suggests that Maya limit her game time to thirty minutes.","Maya agrees to stop playing games forever.","Ben advises Maya to keep her phone beside her bed."],a:[0,2]},
+{n:"7",t:"pgk",p:"e",q:"Which conclusions can be drawn from the advertisement? (Choose two.)",o:["Students can get more attention from the teacher because the classes are small.","The course is open every day of the week.","People can try a class before deciding to join.","Students must buy a dictionary after registering.","The course is only for students who live abroad."],a:[0,2]},
+{n:"8",t:"pgk",p:"f",q:"Which conclusions can be drawn from the advertisement? (Choose two.)",o:["Customers do not need to buy a helmet.","The shop is open at night.","A ten-year-old child cannot rent a bike alone.","Customers must pay extra for a map.","Customers can only rent a bike for one full day."],a:[0,2]},
+{n:"9",t:"pgk",p:"g",q:"Which statements are stated in the text? (Choose two.)",o:["We need two tea bags.","We should boil the lemon together with the tea.","We must wait for five minutes before removing the tea bags.","We need to use warm milk.","We add the sugar after pouring the tea into the glasses."],a:[0,2]},
+{n:"10",t:"pgk",p:"g",q:"Why does the text tell us to let the tea cool down before pouring it over the ice cubes? (Choose two reasons.)",o:["So the ice cubes do not melt too quickly and make the drink watery.","So the sugar will not dissolve.","So the drink will be cold and refreshing when it is served.","Because lemon juice must be frozen first.","Because the tea bags have to be removed again."],a:[0,2]},
+{n:"11–12",t:"jd",p:"h",o:["within 3 kilometers from the restaurant.","to attract customers to buy the Family Pack.","to tell customers that the restaurant is open 24 hours.","in all cities in Indonesia.","to show that the chicken is very cheap."],qs:[["11. Free delivery is available for customers who live …",0],["12. The purpose of the offer “Buy 1 Family Pack, get a free fruit pudding!” is …",1]]},
+{n:"13–15",t:"jd",p:"i",o:["the rice has finished cooking.","unsafe because the inner pot is still very hot.","it can prevent electric problems and damage to the cooker.","the cooker is broken.","safe because the cooker has already been turned off.","it makes the rice taste sweeter."],qs:[["13. The outside of the inner pot must be wiped dry because …",2],["14. When the light changes to WARM, it means that …",0],["15. Sari takes out the inner pot with her bare hands right after the light changes to WARM. Her action is …",1]]},
+{n:"16",t:"bs",p:"j",qs:[["Lina’s opinion is supported by a reason, namely that students may get distracted.",true],["Lina’s suggestion is not suitable because it bans phones completely.",false],["Arif’s response, “That’s a great idea, Lina!”, shows that he appreciates her suggestion.",true]]},
+{n:"17",t:"bs",p:"k",qs:[["Customers do not need to go to the laundry shop to bring their clothes.",true],["The advertisement aims to persuade busy people to use the laundry service.",true],["A customer who needs clean clothes in three hours can use the express service.",false]]},
+{n:"18",t:"bs",p:"l",qs:[["Students need a device and an internet connection to join the lessons.",true],["Students must follow a fixed schedule set by the tutor.",false],["The phrase “First session FREE” is used to give students a chance to try the service before paying.",true]]},
+{n:"19",t:"bs",p:"m",qs:[["The nozzle is aimed at the base of the fire.",true],["You squeeze the handle before pulling the safety pin.",false],["You must stand right next to the fire when using the extinguisher.",false]]},
+{n:"20",t:"bs",p:"n",qs:[["Aluminum foil can be used to cover the food.",false],["Oven gloves are needed because the bowl may still be hot.",true],["The text is written to explain how to use a microwave oven safely.",true]]},
+{n:"21–22",t:"ur",p:"o",qs:[["21a. What is the communicative purpose of the text?","To explain how to wash hands properly."],["21b. How long should you rub your hands with soap?","At least 20 seconds."],["22. Why does the text suggest using a tissue to turn off the tap?","Because the tap may be dirty or have germs, so our clean hands do not touch it again."]]},
+{n:"23–24",t:"ur",p:"p",qs:[["23. Which part of the advertisement is the most attractive to you? Give one logical reason.","Answers vary. Example: “Buy 2, get 1 free!” because customers can save money."],["24. What is the purpose of the sentence “Buy 2, get 1 free!”? Explain your answer.","To persuade customers to buy more toothpaste, because they get one free as a promotion."]]},
+{n:"25",t:"ur",p:"q",qs:[["25. Do you think this advertisement is effective for promoting the repair service? Give two reasons.","Answers vary. Example: yes, because it names common problems and promises fast service (30 minutes), and the warranty and address build trust."]]}];
+const TY={pg:"Pilihan ganda",pgk:"Pilihan ganda kompleks",jd:"Menjodohkan",bs:"Benar atau salah",ur:"Uraian"};
+const IN={pg:"Pilih satu jawaban.",pgk:"Pilih dua jawaban.",jd:"Pilih pasangan yang tepat untuk setiap nomor.",bs:"Tentukan setiap pernyataan benar atau salah.",ur:"Jawab dalam bahasa Inggris."};
+const L="ABCDEF",E=t=>t.replace(/&(?!amp;)/g,"&amp;").replace(/</g,"&lt;");
+let i,v,done,A;
+function init(){i=0;v="intro";done=false;A=S.map(s=>s.t=="pg"?null:s.t=="pgk"?[]:s.t=="ur"?s.qs.map(()=>""):s.qs.map(()=>s.t=="jd"?-1:null))}
+function pt(k){const s=S[k],a=A[k];
+if(s.t=="pg")return[a===s.a?1:0,1];
+if(s.t=="pgk"){const c=a.filter(x=>s.a.includes(x)).length;return[a.length>c?0:c,2]}
+if(s.t=="ur")return[0,0];
+return[s.qs.reduce((n,q,j)=>n+(a[j]===q[1]?1:0),0),s.qs.length]}
+function R(){const m=document.getElementById("app");let h="";
+if(v=="intro")h=`<h1>Quiz SAS Bahasa Inggris Kelas IX</h1><p class=mu>25 soal tentang asking for and giving opinion, advertisement, dan teks prosedur. Kerjakan semua soal, lalu tekan Selesai untuk melihat skor dan pembahasan.</p><div class=nav><button data-start=1>Mulai</button></div>`;
+else if(v=="sum"){let g=0,x=0;S.forEach((_,k)=>{const[p,q]=pt(k);g+=p;x+=q});
+h=`<h2>Hasil</h2><div class=big>${g} dari ${x}</div><p class=mu>Nilai otomatis soal 1–20: ${Math.round(g/x*100)}. Soal uraian 21–25 diperiksa guru; contoh jawabannya ada di pembahasan.</p><div class=grid>`+S.map((s,k)=>{const[p,q]=pt(k);return`<button class="cell ${q?(p==q?"ok":p?"mid":"no"):""}" data-go="${k}">${s.n}</button>`}).join("")+`</div><div class=nav><button class=sec data-re=1>Ulangi</button><button data-go="0">Lihat pembahasan</button></div>`}
+else{const s=S[i],a=A[i];
+h=`<div class=bar><i style="width:${(i+1)/S.length*100}%"></i></div><h2>Soal ${s.n}</h2><p class=mu>${TY[s.t]}. ${IN[s.t]}</p>`;
+const[ti,...r]=P[s.p].split("\n");h+=`<div class=pas><b>${E(ti)}</b>${r.map(E).join("\n")}</div>`;
+if(s.t=="pg"||s.t=="pgk"){h+=`<p class=q>${s.n}. ${E(s.q)}</p>`+s.o.map((x,j)=>{const on=s.t=="pg"?a===j:a.includes(j),k=s.t=="pg"?s.a===j:s.a.includes(j);return`<button class="op${on?" on":""}${done?(k?" ok":on?" no":""):""}" data-o="${j}"><span>${L[j]}</span>${E(x)}</button>`}).join("")}
+if(s.t=="jd"){h+=`<div class=opl>`+s.o.map((x,j)=>`<p><b>${L[j]}.</b> ${E(x)}</p>`).join("")+`</div>`+s.qs.map((q,j)=>`<div class=row><p class=q>${E(q[0])}</p><select data-j="${j}" ${done?"disabled":""} class="${done?(a[j]===q[1]?"ok":"no"):""}"><option value=-1>Pilih jawaban</option>${s.o.map((x,k)=>`<option value=${k}${a[j]===k?" selected":""}>${L[k]}</option>`).join("")}</select>${done&&a[j]!==q[1]?`<small>Jawaban benar: ${L[q[1]]}</small>`:""}</div>`).join("")}
+if(s.t=="bs")h+=s.qs.map((q,j)=>`<div class=row><p class=q>${s.n}${String.fromCharCode(97+j)}. ${E(q[0])}</p><div class=tf>${[true,false].map(b=>`<button class="op${a[j]===b?" on":""}${done?(q[1]===b?" ok":a[j]===b?" no":""):""}" data-j="${j}" data-b="${b}">${b?"Benar":"Salah"}</button>`).join("")}</div></div>`).join("");
+if(s.t=="ur")h+=s.qs.map((q,j)=>`<div class=row><p class=q>${E(q[0])}</p><textarea data-j="${j}" rows=3 ${done?"disabled":""}>${E(a[j])}</textarea>${done?`<p class=key><b>Contoh jawaban:</b> ${E(q[1])}</p>`:""}</div>`).join("");
+h+=`<div class=nav><button class=sec data-n="-1" ${i?"":"disabled"}>Sebelumnya</button>${done?`<button class=sec data-n="x">Ringkasan</button>`:""}<button data-n="1">${i==S.length-1&&!done?"Selesai":"Berikutnya"}</button></div>`}
+m.innerHTML=h}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;let up=0;
+if(d.start){v="q";i=0;up=1}
+else if(d.n!==undefined){up=1;if(d.n=="x")v="sum";else if(d.n=="1"&&i==S.length-1){done=true;v="sum"}else i+=+d.n}
+else if(d.go){v="q";i=+d.go;up=1}
+else if(d.re){init();up=1}
+else if(!done&&d.o!==undefined){const j=+d.o;if(S[i].t=="pg")A[i]=j;else{const a=A[i];if(a.includes(j))A[i]=a.filter(x=>x!=j);else{a.push(j);if(a.length>2)a.shift()}}}
+else if(!done&&d.b!==undefined)A[i][+d.j]=d.b=="true";
+R();if(up)scrollTo(0,0)});
+document.addEventListener("change",e=>{if(e.target.tagName=="SELECT"){A[i][+e.target.dataset.j]=+e.target.value;R()}});
+document.addEventListener("input",e=>{if(e.target.tagName=="TEXTAREA")A[i][+e.target.dataset.j]=e.target.value});
+init();R();
+</script></body></html>
